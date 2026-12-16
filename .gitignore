@@ -1,0 +1,10 @@
+# macOS Finder metadata
+.DS_Store
+
+# Generated build products
+build/
+
+# Xcode user-specific files
+DerivedData/
+*.xcuserstate
+xcuserdata/
