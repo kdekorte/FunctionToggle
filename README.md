@@ -68,6 +68,7 @@ release is published, install it with:
 
 ```sh
 brew tap kdekorte/functiontoggle https://github.com/kdekorte/FunctionToggle
+brew trust --cask kdekorte/functiontoggle/functiontoggle
 brew install --cask kdekorte/functiontoggle/functiontoggle
 ```
 
