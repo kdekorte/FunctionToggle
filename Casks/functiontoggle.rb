@@ -1,0 +1,16 @@
+cask "functiontoggle" do
+  version "1.0"
+  # scripts/release.sh cask replaces :no_check with the published ZIP's SHA-256.
+  sha256 :no_check
+
+  url "https://github.com/kdekorte/FunctionToggle/releases/download/v#{version}/FunctionToggle-#{version}.zip"
+  name "FunctionToggle"
+  desc "Switch macOS function-key modes globally or per application"
+  homepage "https://github.com/kdekorte/FunctionToggle"
+
+  app "FunctionToggle.app"
+
+  zap trash: [
+    "~/Library/Preferences/local.functiontoggle.app.plist",
+  ]
+end

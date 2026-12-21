@@ -4,13 +4,14 @@ APP_BUNDLE := $(BUILD_DIR)/$(APP_NAME).app
 CONTENTS_DIR := $(APP_BUNDLE)/Contents
 EXECUTABLE := $(CONTENTS_DIR)/MacOS/$(APP_NAME)
 KEY_TEST := $(BUILD_DIR)/FunctionKeyTest
+PREFERENCES_TEST := $(BUILD_DIR)/AppPreferencesTest
 RESOURCE_DIR := $(CONTENTS_DIR)/Resources
 ICONSET_DIR := $(BUILD_DIR)/FunctionToggle.iconset
 ICON := $(RESOURCE_DIR)/FunctionToggle.icns
-SOURCE := Sources/FunctionToggle.swift Sources/LiveFunctionKeyMode.swift
+SOURCE := Sources/FunctionToggle.swift Sources/LiveFunctionKeyMode.swift Sources/AppPreferences.swift
 ICON_SOURCE := Scripts/GenerateIcon.swift
 
-.PHONY: all app clean run test-keys test-hid-mode
+.PHONY: all app clean run test-keys test-hid-mode test-preferences
 
 all: app
 
@@ -37,6 +38,13 @@ test-keys: $(KEY_TEST)
 
 test-hid-mode: app
 	"$(EXECUTABLE)" --check-live-mode
+
+$(PREFERENCES_TEST): Sources/AppPreferences.swift Tests/AppPreferencesTest.swift
+	mkdir -p "$(BUILD_DIR)"
+	swiftc -swift-version 5 $^ -o "$@"
+
+test-preferences: $(PREFERENCES_TEST)
+	"$(PREFERENCES_TEST)"
 
 clean:
 	rm -rf "$(BUILD_DIR)"
